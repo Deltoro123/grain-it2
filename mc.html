@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- смартфоны: цвет панели браузера, иконка на экран «Домой», без авто-ссылок на цифры -->
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080d18" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grain-it">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Мобильный клиент для WMS — сервис маркировки для ТСД | Grain-it</title>
+<meta name="description" content="Сервис маркировки для ТСД: проверка кодов в «Честном знаке» при приёмке, автозаполнение серий и агрегатов, полная совместимость с AXELOT WMS X5. Без переобучения сотрудников.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/mc.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Grain-it — на главную">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="var(--accent)"/>
+        <g fill="#fff">
+          <circle cx="10" cy="10" r="2.4"/><circle cx="16" cy="10" r="2.4"/><circle cx="22" cy="10" r="2.4" opacity=".45"/>
+          <circle cx="10" cy="16" r="2.4"/><circle cx="16" cy="16" r="2.4" opacity=".45"/><circle cx="22" cy="16" r="2.4"/>
+          <circle cx="10" cy="22" r="2.4" opacity=".45"/><circle cx="16" cy="22" r="2.4"/>
+        </g>
+        <circle cx="22" cy="22" r="2.6" fill="var(--signal)"/>
+      </svg>
+      grain-it
+    </a>
+    <nav class="nav" id="nav" aria-label="Разделы страницы">
+      <a href="#how">Как работает</a>
+      <a href="#features">Возможности</a>
+      <a href="#compat">Совместимость</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+      <a class="btn nav-cta" href="#contacts">Обсудить внедрение <span class="arr">→</span></a>
+    </nav>
+    <a class="btn" href="#contacts">Обсудить внедрение <span class="arr">→</span></a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ===== ПЕРВЫЙ ЭКРАН ===== -->
+<div class="mc-hero" id="hero">
+  <div class="wrap">
+    <nav class="crumbs mono" aria-label="Вы здесь">
+      <a href="index.html">grain-it</a><span>/</span><a href="index.html#product">продукты</a><span>/</span><span>мобильный клиент</span>
+    </nav>
+    <div class="mc-grid">
+      <div>
+        <span class="kicker mono">/ продукт отдела разработки</span>
+        <h1>Мобильный клиент для WMS</h1>
+        <p class="sub">Сервис маркировки для ТСД</p>
+        <p class="lead">Замените типовое ПО для ТСД сервисом, который сам проверяет коды в «Честном знаке» и заполняет документы. Кладовщик просто сканирует — переобучать никого не нужно.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#contacts">Обсудить внедрение <span class="arr">→</span></a>
+          <a class="btn ghost" href="#how">Как это работает</a>
+        </div>
+        <div class="hero-facts">
+          <span>AXELOT WMS X5</span><span>Честный ЗНАК</span><span>КИТУ и КИГУ</span><span>Любые товарные группы</span>
+        </div>
+      </div>
+
+      <!-- живой макет ТСД: сценарии сканирования переключает js/mc.js -->
+      <div class="tsd-stage">
+        <div class="tsd" id="tsd" role="img" aria-label="Экран ТСД: код проверен в Честном знаке, серия подставлена автоматически">
+          <div class="tsd-head"><span class="tsd-window"></span></div>
+          <div class="tsd-screen" aria-hidden="true">
+            <div class="scr-bar"><span>Приёмка товара</span><span class="mono">ПР-0412</span></div>
+            <div class="scr-kind" id="scr-kind">Единица товара · КИ</div>
+            <div class="scr-code mono" id="scr-code">0104607012345678215Ab!kQ9</div>
+            <ul class="scr-checks" id="scr-checks">
+              <li class="ok"><i>✓</i>Статус в ЧЗ<b>В обороте</b></li>
+              <li class="ok"><i>✓</i>Владелец<b>Совпадает</b></li>
+              <li class="ok"><i>✓</i>Дата производства<b>14.11.2026</b></li>
+            </ul>
+            <div class="scr-note show" id="scr-note">Серия подставлена автоматически</div>
+            <div class="scr-btn ok" id="scr-btn">Принято ✓</div>
+            <span class="beam"></span>
+          </div>
+          <div class="tsd-keys"><span></span><span></span><span></span><span></span><span></span><span></span><b class="scan">SCAN</b></div>
+        </div>
+        <div class="tsd-tag t1">AXELOT WMS X5</div>
+        <div class="tsd-tag t2">Честный ЗНАК</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ЦИФРЫ ===== -->
+<div class="wrap">
+  <div class="mc-metrics">
+    <div class="mc-metric"><strong>−90%</strong><span>ошибок при приёмке товара</span></div>
+    <div class="mc-metric"><strong>2 мин</strong><span>на паллету вместо 7</span></div>
+    <div class="mc-metric"><strong>×3</strong><span>меньше действий кладовщика</span></div>
+    <div class="mc-metric"><strong>0</strong><span>штрафов от «Честного знака» за 6 месяцев</span></div>
+  </div>
+</div>
+
+<!-- ===== БЫЛО / СТАЛО ===== -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker mono">/ зачем это складу</span><h2>Кладовщик сканирует — остальное делает сервис</h2></div>
+      <p>Типовое ПО для ТСД не проверяет коды маркировки вовремя. Ошибки всплывают уже в «Честном знаке» — вместе со штрафами. Мобильный клиент ловит их на месте.</p>
+    </div>
+    <div class="vs">
+      <div class="vs-col before">
+        <span class="vs-label">Типовое ПО для ТСД</span>
+        <h3>Было</h3>
+        <ul>
+          <li>Код проверяют уже после приёмки, когда товар на складе</li>
+          <li>Серии и агрегаты кладовщик вводит вручную</li>
+          <li>Смешанные упаковки разбирают по одному коду</li>
+          <li>Ошибку находит «Честный знак» — и выставляет штраф</li>
+        </ul>
+        <div class="vs-foot"><b>7 мин</b> на одну паллету</div>
+      </div>
+      <div class="vs-arrow" aria-hidden="true">→</div>
+      <div class="vs-col after">
+        <span class="vs-label">Мобильный клиент Grain-it</span>
+        <h3>Стало</h3>
+        <ul>
+          <li>Статус, владелец и дата производства проверяются в момент сканирования</li>
+          <li>Серии и агрегаты подставляются сами — в 3 раза меньше действий</li>
+          <li>Смешанные агрегации КИТУ/КИГУ раскрываются автоматически</li>
+          <li>Ошибка видна сразу на экране ТСД — до того, как товар принят</li>
+        </ul>
+        <div class="vs-foot"><b>2 мин</b> на одну паллету</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== КАК РАБОТАЕТ ===== -->
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker mono">/ как это работает</span><h2>Четыре шага на каждый код</h2></div>
+      <p>Для кладовщика всё выглядит как обычная работа с ТСД. Проверки и заполнение документов сервис делает сам за доли секунды.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8"/></svg></div>
+        <h3>Сканирует код</h3>
+        <p>Кладовщик работает как обычно: наводит ТСД на код маркировки.</p>
+      </div>
+      <div class="flow-step">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Проверка в ЧЗ</h3>
+        <p>Сервис сразу узнаёт статус кода, владельца и дату производства.</p>
+      </div>
+      <div class="flow-step">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/><path d="M15 16l2 2 3-4"/></svg></div>
+        <h3>Автозаполнение</h3>
+        <p>Серии и агрегаты подставляются в документ без ручного ввода.</p>
+      </div>
+      <div class="flow-step">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+        <h3>Документ в WMS</h3>
+        <p>Данные попадают в AXELOT WMS X5 в привычном виде, без доп. настроек.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ВОЗМОЖНОСТИ ===== -->
+<section id="features" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker mono">/ возможности</span><h2>Что умеет мобильный клиент</h2></div>
+      <p>Всё, что нужно складу для работы с маркированным товаром, — в одном приложении на ТСД.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="card lead-card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a3 3 0 0 0 0 6h3M15 7h3a3 3 0 0 1 0 6h-3M8 10h8M12 17v4"/></svg></div>
+        <h3>Интеграция с AXELOT WMS X5</h3>
+        <p>Полная совместимость: сервис встраивается в работу склада без дополнительной настройки.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11l2 2 4-4"/></svg></div>
+        <h3>Проверка кодов при приёмке</h3>
+        <p>Статус, владелец и дата производства — до того, как товар принят на склад.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Автозаполнение серий и агрегатов</h3>
+        <p>В 3 раза меньше действий кладовщика на каждой операции.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></div>
+        <h3>Смешанные агрегации</h3>
+        <p>КИТУ и КИГУ в одной упаковке раскрываются автоматически.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4L13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
+        <h3>Любые товарные группы</h3>
+        <p>Работает со всеми группами маркированного товара.</p>
+      </article>
+      <article class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 11l2 2 4-4"/></svg></div>
+        <h3>Без переобучения</h3>
+        <p>Интерфейс такой же, как у стандартного AXELOT WMS: сотрудники начинают работать сразу.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== СОВМЕСТИМОСТЬ ===== -->
+<section id="compat" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker mono">/ совместимость</span><h2>Встаёт между ТСД, WMS и «Честным знаком»</h2></div>
+      <p>Ничего не нужно перестраивать: мобильный клиент заменяет только типовое приложение на ТСД.</p>
+    </div>
+    <div class="compat">
+      <div class="scheme" role="img" aria-label="Схема: ТСД передаёт код мобильному клиенту, клиент проверяет код в Честном знаке и передаёт документ в AXELOT WMS X5">
+        <div class="node cz"><b>Честный ЗНАК</b><small>статус, владелец, дата</small></div>
+        <div class="link-v"></div>
+        <div class="link-h"></div>
+        <div class="node tsdn"><b>ТСД</b><small>сканирование кода</small></div>
+        <div class="node hub"><b>Мобильный клиент</b><small>проверки и автозаполнение</small></div>
+        <div class="node wms"><b>AXELOT WMS X5</b><small>готовый документ</small></div>
+        <p class="scheme-cap">Код проходит проверку до того, как попадёт в документ WMS</p>
+      </div>
+      <div class="compat-list">
+        <h3>Работает с</h3>
+        <div class="tags">
+          <span>AXELOT WMS X5</span><span>Честный ЗНАК</span><span>КИ</span><span>КИГУ</span><span>КИТУ</span><span>Смешанные агрегации</span><span>Любые товарные группы</span>
+        </div>
+        <p>Полная совместимость с AXELOT WMS X5 без дополнительной настройки. Если у вас другая учётная система — опишите её в заявке, подскажем варианты.</p>
+        <a class="btn" href="#contacts" style="align-self:flex-start;margin-top:auto">Проверить совместимость <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== РЕЗУЛЬТАТ ===== -->
+<section id="result" style="padding-top:0">
+  <div class="wrap">
+    <div class="mc-result">
+      <img decoding="async" src="img/racks.jpg" alt="" aria-hidden="true" width="800" height="477" loading="lazy">
+      <div class="in">
+        <span class="kicker mono">/ результат внедрения</span>
+        <div class="big">0</div>
+        <h2>штрафов от «Честного знака» за полгода</h2>
+        <p>На складе с ТСД клиент проверяет товар при каждом сканировании и передаёт коды дальше без повторных сканирований. Ошибок на приёмке стало на 90% меньше, а паллета обрабатывается за 2 минуты вместо 7.</p>
+        <a class="btn" href="#contacts" style="align-self:flex-start;margin-top:8px">Хочу так же <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ВОПРОСЫ ===== -->
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="faq-layout">
+    <div class="faq-head">
+      <span class="kicker mono" style="margin:0">/ вопросы</span>
+      <h2>Частые вопросы</h2>
+      <p>Не нашли ответ? Задайте вопрос в заявке — ответим в течение рабочего дня.</p>
+      <a class="btn" href="#contacts">Задать вопрос <span class="arr">→</span></a>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Нужно ли переобучать кладовщиков?</summary>
+        <p>Нет. Интерфейс повторяет стандартный AXELOT WMS, поэтому сотрудники работают как раньше — просто меньше вводят вручную.</p>
+      </details>
+      <details>
+        <summary>С какой WMS работает клиент?</summary>
+        <p>С AXELOT WMS X5 — полная совместимость без дополнительной настройки. Если у вас другая система, расскажите о ней в заявке, обсудим варианты.</p>
+      </details>
+      <details>
+        <summary>Какие товары поддерживаются?</summary>
+        <p>Любые товарные группы маркированного товара, в том числе смешанные агрегации КИТУ/КИГУ.</p>
+      </details>
+      <details>
+        <summary>Что будет, если «Честный знак» изменит требования?</summary>
+        <p>Мы сопровождаем решение и обновляем его под новые требования «Честного знака», чтобы склад не останавливался.</p>
+      </details>
+      <details>
+        <summary>Сколько стоит внедрение и сколько оно длится?</summary>
+        <p>Зависит от количества ТСД и складских операций. Разберём ваши складские процессы и назовём точную стоимость и сроки.</p>
+      </details>
+      <details>
+        <summary>С чего начать?</summary>
+        <p>Оставьте заявку. Мы созвонимся, разберём ваши операции — приёмку, хранение и отгрузку — и предложим план внедрения.</p>
+      </details>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== КОНТАКТЫ И ЗАЯВКА ===== -->
+<section id="contacts" style="padding-top:0">
+  <div class="wrap contact">
+    <div class="contact-info">
+      <img decoding="async" src="img/warehouse.jpg" alt="" aria-hidden="true" loading="lazy">
+      <div>
+        <span class="kicker mono" style="color:var(--signal)">/ внедрение</span>
+        <h2>Обсудим внедрение на вашем складе</h2>
+        <p style="margin-top:14px">Оставьте заявку — свяжемся в течение рабочего дня и обсудим вашу задачу.</p>
+      </div>
+      <div class="cline"><span class="mono">Телефон</span><a href="tel:+73432271627">+7 (343) 227-16-27</a></div>
+      <div class="cline"><span class="mono">Почта</span><a href="mailto:a1@grain-it.ru">a1@grain-it.ru</a></div>
+      <div class="cline addr"><span class="mono">Офис</span><span>Екатеринбург, ул. Сибирский тракт, 12, стр. 1</span></div>
+    </div>
+
+    <form id="lead" novalidate>
+      <h3>Заявка на внедрение</h3>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Как к вам обращаться" maxlength="60" aria-describedby="h-name" required><small class="hint" id="h-name" aria-live="polite"></small></div>
+      <div class="field"><label for="f-phone">Телефон или e-mail</label><input id="f-phone" name="contact" autocomplete="tel" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="+7 900 000-00-00 или почта" maxlength="80" aria-describedby="h-phone" required><small class="hint" id="h-phone" aria-live="polite"></small></div>
+      <div class="field full"><label for="f-topic">Что нужно сделать</label>
+        <select id="f-topic" name="topic">
+          <optgroup label="01 · Отдел разработки">
+            <option>Мобильный клиент WMS</option>
+            <option>Автоматизация склада и маркировка</option>
+            <option>Разработка или доработка 1С</option>
+            <option>Интеграция систем и обмены</option>
+          </optgroup>
+          <optgroup label="Другое">
+            <option>Не знаю, к какому отделу</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field full"><label for="f-msg">Комментарий <span class="counter" id="c-msg">0 / 1000</span></label><textarea id="f-msg" name="message" maxlength="1000" placeholder="Сколько ТСД, какие операции, какая WMS" aria-describedby="h-msg"></textarea><small class="hint" id="h-msg" aria-live="polite"></small></div>
+      <div class="field full"><label class="agree" for="f-agree"><input type="checkbox" id="f-agree" aria-describedby="h-agree" required> Согласен на обработку персональных данных</label><small class="hint" id="h-agree" aria-live="polite"></small></div>
+      <div class="form-foot">
+        <button class="btn" type="submit">Отправить заявку <span class="arr">→</span></button>
+        <span class="form-msg" id="form-msg" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Grain-it · Екатеринбург</span>
+    <nav aria-label="Нижнее меню">
+      <a href="index.html">Главная</a><a href="index.html#services">Услуги</a><a href="#how">Как работает</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/mc.js"></script>
+</body>
+</html>
